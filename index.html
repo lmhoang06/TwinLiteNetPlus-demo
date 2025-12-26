@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ONNX Segmentation Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1 class="title">TwinLiteNetPlus Segmentation Demo</h1>
+        <p class="subtitle">
+          Run a lane and drivable-area segmentation model in your browser using ONNX.
+        </p>
+      </header>
+
+      <main class="main">
+        <section class="controls" aria-label="Segmentation controls">
+          <div class="controls-row">
+            <button id="uploadVideoBtn" class="btn primary">Upload video</button>
+            <button id="startCameraBtn" class="btn">Start camera</button>
+            <button id="stopBtn" class="btn danger" disabled>Stop</button>
+          </div>
+          <input
+            id="videoFileInput"
+            type="file"
+            accept="video/*"
+            style="display: none"
+          />
+          <div class="controls-row info-row">
+            <div>
+              <span class="label">Model:</span>
+              <span id="modelStatus" class="status status-loading">Loading…</span>
+            </div>
+            <div>
+              <span class="label">Source:</span>
+              <span id="sourceStatus" class="status">Idle</span>
+            </div>
+            <div>
+              <span class="label">Performance:</span>
+              <span id="perfStatus" class="status">–</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="viewport" aria-label="Segmentation viewport">
+          <div class="viewport-inner">
+            <video id="videoElement" autoplay playsinline muted></video>
+            <canvas id="displayCanvas"></canvas>
+          </div>
+          <p class="hint">
+            Green: drivable area · Red: lane lines
+          </p>
+          <p id="errorMessage" class="error-message" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+
+    <!-- ONNX Runtime Web (ONNX.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@latest/dist/ort.min.js"></script>
+    <!-- Optional jQuery (used only for light DOM helpers) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
